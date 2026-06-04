@@ -1,0 +1,82 @@
+/* Studio UI — Effects pack
+   Reusable animations harvested + curated from Ian's projects.
+   Drop-in: import this file, then add the .fx-* class to any element.
+   Sources noted per effect. Self-contained CSS, no dependencies. */
+
+/* ── Ken Burns slow zoom (from the-daily-prophet) ───────────────── */
+@keyframes fx-kenburns { 0% { transform: scale(1) translate(0,0); } 100% { transform: scale(1.12) translate(-1.5%, -1.5%); } }
+.fx-kenburns { animation: fx-kenburns 18s ease-out infinite alternate; }
+
+/* ── Float / hover bob (from cad/cadam, vibe-coding-starter) ─────── */
+@keyframes fx-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.fx-float { animation: fx-float 5s ease-in-out infinite; }
+
+/* ── Blob morph float (from vibe-coding-starter) ────────────────── */
+@keyframes fx-blob { 0%,100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0,0) rotate(0); } 33% { border-radius: 70% 30% 46% 54% / 30% 60% 40% 70%; transform: translate(8px,-12px) rotate(8deg); } 66% { border-radius: 34% 66% 56% 44% / 64% 44% 56% 36%; transform: translate(-8px,8px) rotate(-6deg); } }
+.fx-blob { animation: fx-blob 12s ease-in-out infinite; }
+
+/* ── Animated gradient text/bg (from cad/cadam gradient-x, mintforge) */
+@keyframes fx-gradient { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.fx-gradient-text { background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; animation: fx-gradient 6s ease infinite; }
+.fx-gradient-bg { background-size: 200% 200%; animation: fx-gradient 8s ease infinite; }
+
+/* ── Shimmer sweep (skeletons) (from SNAQ, mintforge, RAG, cadam) ── */
+@keyframes fx-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.fx-shimmer { background: linear-gradient(90deg, rgba(0,0,0,0.04) 25%, rgba(0,0,0,0.10) 37%, rgba(0,0,0,0.04) 63%); background-size: 200% 100%; animation: fx-shimmer 1.6s linear infinite; }
+
+/* ── Shine hover sweep (from cad/cadam, vibe-coding-starter) ─────── */
+@keyframes fx-shine { 0% { transform: translateX(-120%) skewX(-15deg); } 100% { transform: translateX(220%) skewX(-15deg); } }
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%); transform: translateX(-120%) skewX(-15deg); }
+.fx-shine:hover::after { animation: fx-shine 0.9s ease; }
+
+/* ── Pulse glow (from cad/cadam) ────────────────────────────────── */
+@keyframes fx-pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(108,140,255,0.5); } 50% { box-shadow: 0 0 24px 6px rgba(108,140,255,0.35); } }
+.fx-pulse-glow { animation: fx-pulse-glow 2.4s ease-in-out infinite; }
+
+/* ── Tilt on hover (from vibe-coding-starter) ───────────────────── */
+.fx-tilt { transition: transform .3s ease; transform-style: preserve-3d; }
+.fx-tilt:hover { transform: perspective(800px) rotateX(6deg) rotateY(-6deg) translateY(-4px); }
+
+/* ── Marquee scroll (from vibe-coding-starter) ──────────────────── */
+@keyframes fx-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.fx-marquee { display: inline-flex; white-space: nowrap; animation: fx-marquee 24s linear infinite; }
+
+/* ── News ticker (from the-daily-prophet) ───────────────────────── */
+@keyframes fx-ticker { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+.fx-ticker { display: inline-block; white-space: nowrap; animation: fx-ticker 22s linear infinite; }
+
+/* ── Ink reveal (from the-daily-prophet) ────────────────────────── */
+@keyframes fx-ink-reveal { 0% { clip-path: inset(0 100% 0 0); opacity: .2; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
+.fx-ink-reveal { animation: fx-ink-reveal 1.1s cubic-bezier(.2,1,.36,1) both; }
+
+/* ── Glitch (from PromptVault) ──────────────────────────────────── */
+@keyframes fx-glitch { 0%,100% { transform: translate(0); } 20% { transform: translate(-2px,1px); } 40% { transform: translate(2px,-1px); } 60% { transform: translate(-1px,-1px); } 80% { transform: translate(1px,1px); } }
+.fx-glitch:hover { animation: fx-glitch .28s steps(2) 2; }
+
+/* ── Flicker (from PromptVault) ─────────────────────────────────── */
+@keyframes fx-flicker { 0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; } 20%,24%,55% { opacity: .35; } }
+.fx-flicker { animation: fx-flicker 3.5s linear infinite; }
+
+/* ── Scanline overlay (from PromptVault) ────────────────────────── */
+@keyframes fx-scanline { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+.fx-scanline { position: relative; }
+.fx-scanline::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 3px); background-size: 100% 6px; animation: fx-scanline 8s linear infinite; }
+
+/* ── Marching ants dashed border (from hermes/web 'march') ──────── */
+@keyframes fx-march { to { background-position: 16px 0, -16px 0, 0 16px, 0 -16px; } }
+.fx-march { background-image:
+  repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 16px),
+  repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 16px),
+  repeating-linear-gradient(0deg, currentColor 0 8px, transparent 8px 16px),
+  repeating-linear-gradient(0deg, currentColor 0 8px, transparent 8px 16px);
+  background-size: 16px 1px, 16px 1px, 1px 16px, 1px 16px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: no-repeat; animation: fx-march 0.6s linear infinite; }
+
+/* ── SVG path draw (from vibe-coding-starter path-animation) ─────── */
+@keyframes fx-path-draw { to { stroke-dashoffset: 0; } }
+.fx-path-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: fx-path-draw 2.4s ease forwards; }
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) { [class*="fx-"] { animation: none !important; } }

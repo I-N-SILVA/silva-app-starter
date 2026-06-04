@@ -1,0 +1,31 @@
+@import "./effects.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #111317;
+  --color-accent: #6c8cff;
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-text: #14161b;
+  --color-muted: #6b7280;
+  --color-line: #e8eaef;
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --radius: 14px;
+}
+.dark {
+  --color-primary: #f4f5f7;
+  --color-accent: #8aa2ff;
+  --color-bg: #0b0d11;
+  --color-surface: #14171d;
+  --color-text: #f3f4f6;
+  --color-muted: #9aa1ad;
+  --color-line: #232830;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+h1,h2,h3,h4 { font-family: var(--font-heading); }
+::selection { background: var(--color-accent); color: #fff; }
